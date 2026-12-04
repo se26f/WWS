@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#073e38">
-  <meta name="description" content="A clinic guide to the proposed Wait Well System for ABC Health Centre. Explore patient booking, check-in, queue visibility, privacy requirements and the single-clinic pilot.">
+  <meta name="description" content="A clinic guide to the proposed Wait Well System for ABC Health Centre. Tour the patient app, front desk and management dashboard. Follow illustrated booking and check-in workflows and explore the design requirements.">
   <title>Wait Well System — ABC Health Centre</title>
   <style>
     :root {
@@ -151,6 +151,331 @@
       details::details-content { display: block }
       details, .roles > div, li { break-inside: avoid }
     }
+
+.pt-section { background:#eff4ed; color:#173b31; padding:clamp(3.5rem,7vw,7.5rem) 0 }
+.pt-shell { width:min(78rem,90%); margin:auto; display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); gap:clamp(2rem,5.5vw,6rem); align-items:center }
+.pt-guide { min-width:0 }
+.pt-kicker,.pt-micro { font-size:.78rem; font-weight:750; letter-spacing:.13em; text-transform:uppercase; color:#356c51 }
+.pt-guide h2 { margin:.65rem 0 1.1rem; max-width:11ch }
+.pt-intro { max-width:39ch; color:#466257; font-size:1.09rem; line-height:1.6 }
+.pt-caption { max-width:38ch; margin:1.4rem 0 0; color:#52675b; font-size:.89rem }
+.pt-picker,.pt-mobile-select { display:none }
+.pt-ready .pt-picker { margin:1.75rem 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:27rem; gap:.45rem }
+.pt-section button,.pt-section select { font:inherit }
+.pt-section button { cursor:pointer }
+.pt-section button:focus-visible,.pt-section select:focus-visible { outline:3px solid #bd672d; outline-offset:3px }
+.pt-picker button { display:flex; align-items:center; justify-content:space-between; gap:.6rem; min-height:2.8rem; padding:.65rem .8rem; border:1px solid #adbfaf; background:transparent; color:#214d3f; border-radius:.44rem; text-align:left; font-size:.93rem; font-weight:600 }
+.pt-picker button:hover { border-color:#426954; background:#e2ebdf }
+.pt-picker [aria-pressed="true"] { background:#124b3e; border-color:#124b3e; color:#fff }
+.pt-picker [aria-pressed="true"]:hover { background:#0a3c31 }
+.pt-picker [aria-pressed="true"]::after { content:""; width:.5rem; height:.5rem; border-radius:50%; background:#daf39c; flex-shrink:0 }
+.pt-stage { position:relative; isolation:isolate; overflow:hidden; min-width:0; padding:clamp(1.65rem,3.3vw,3.2rem) 1.5rem; border:1px solid #becfc0; border-radius:1.2rem; background:radial-gradient(ellipse at 75% 12%,#e5eddc 0,transparent 50%),linear-gradient(130deg,#c7dbcf,#dce7d6 53%,#acbfaf); display:grid; place-items:center }
+.pt-stage::before,.pt-stage::after { pointer-events:none; content:""; z-index:-1; position:absolute; width:85%; aspect-ratio:1; border:1px solid #728c7960; border-radius:50%; box-shadow:0 0 0 2.4rem #dae4d830,0 0 0 calc(2.4rem + 1px) #78978440,0 0 0 5.4rem #dae4d830,0 0 0 calc(5.4rem + 1px) #78978440 }
+.pt-stage::before { left:-57%; top:-22% }
+.pt-stage::after { right:-63%; bottom:-28% }
+.pt-device { color:#123d32; width:min(100%,20.35rem); border:5px solid #17372e; outline:1px solid #6d897b; outline-offset:1px; border-radius:2.65rem; overflow:hidden; background:#fafff7; box-shadow:0 1.4rem 2.9rem -1.2rem #15332770,.18rem .2rem 0 0 #739080; font:500 .95rem/1.4 var(--sans); display:flex; flex-direction:column }
+.pt-ready .pt-device { min-height:36rem }
+.pt-device-top { display:flex; align-items:center; justify-content:space-between; position:relative; padding:.58rem 1.32rem .25rem; height:1.8rem; font-size:.7rem; line-height:1; font-weight:750; color:#1d3f34 }
+.pt-device-top i { position:absolute; left:50%; transform:translateX(-50%); width:3.5rem; height:.7rem; border-radius:99px; background:#19352c }
+.pt-device-top b { font-size:.6rem; letter-spacing:.08em }
+.pt-app-head { display:flex; align-items:center; gap:.42rem; padding:.45rem 1.15rem .65rem; border-bottom:1px solid #dbe5d9; min-height:2.8rem }
+.pt-app-head img { display:block; width:1.55rem; height:auto; mix-blend-mode:multiply }
+.pt-app-head b { font-size:.91rem; letter-spacing:-.04em; font-weight:720 }
+.pt-bell { margin-left:auto; border:0; color:#23563f; background:#e6efe4; width:2.1rem; height:2.1rem; display:grid; place-content:center; border-radius:50% }
+.pt-content { flex:1; min-width:0 }
+.pt-screen { padding:1.2rem 1.12rem .48rem }
+.pt-screen[hidden],.pt-section [hidden] { display:none !important }
+.pt-screen + .pt-screen { border-top:1px solid #cadbcb }
+.pt-ready .pt-screen { border:0 }
+.pt-screen .pt-micro { font-size:.66rem; letter-spacing:.13em; line-height:1.4; margin:0 0 .38rem }
+.pt-screen h3 { font-family:var(--serif); font-size:clamp(1.55rem,2.5vw,2.03rem); font-weight:500; line-height:1.04; color:#0d4336; letter-spacing:-.055em; margin:0 0 1rem }
+.pt-screen h3:focus:not(:focus-visible) { outline:none }
+.pt-screen p,.pt-screen small { line-height:1.4 }
+.pt-sub { color:#4b675b; margin:-.35rem 0 .75rem }
+.pt-pass { overflow:hidden; position:relative; margin:.55rem 0 0; background:#12513f; color:#fbfff8; border-radius:.86rem; box-shadow:0 .35rem .75rem #526c4f1a }
+.pt-pass-top { display:flex; align-items:center; justify-content:space-between; gap:.35rem; padding:1rem 1rem .45rem; font-size:.68rem; letter-spacing:.09em; text-transform:uppercase; font-weight:700 }
+.pt-status { padding:.23rem .52rem; border-radius:99px; color:#21462f; background:#d9efa3; font-size:.65rem; letter-spacing:.01em; text-transform:none }
+.pt-pass-num { padding:.6rem 1rem .85rem }
+.pt-pass small { display:block; font-size:.8rem; color:#deeee1 }
+.pt-pass-num strong { display:block; font:500 clamp(3.75rem,5.5vw,5.2rem)/.98 var(--serif); letter-spacing:-.065em; color:#f5ffd6 }
+.pt-pass-rule { border-top:1px dashed #d0e0cb88; position:relative }
+.pt-pass-rule::before,.pt-pass-rule::after { content:""; position:absolute; top:-.28rem; width:.58rem; height:.58rem; border-radius:50%; background:#fafff7 }
+.pt-pass-rule::before { left:-.29rem }
+.pt-pass-rule::after { right:-.29rem }
+.pt-pass-metrics { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; padding:.83rem 1rem 1.1rem }
+.pt-pass-metrics > div + div { padding-left:.8rem; border-left:1px solid #88ae9a }
+.pt-pass-metrics strong { display:block; font-size:1.55rem; letter-spacing:-.055em; line-height:1.1; margin-bottom:.18rem }
+.pt-pass-metrics i { font-size:.89rem; font-style:normal; letter-spacing:0 }
+.pt-update { display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.4rem 0 .7rem; color:#486452; font-size:.77rem }
+.pt-update button,.pt-read { background:transparent; border:0; color:#206040; font-weight:680; text-decoration:underline; text-underline-offset:.16rem; padding:.4rem 0 }
+.pt-device-base { margin:.75rem auto .5rem; width:3.8rem; height:.21rem; background:#2b4239; border-radius:999px }
+.pt-primary,.pt-secondary,.pt-methods span { display:flex; align-items:center; justify-content:center; text-align:center; min-height:2.35rem; padding:.5rem .65rem; border-radius:.5rem; width:100%; line-height:1.2 !important; font-size:.88rem !important; font-weight:650 !important }
+.pt-primary { border:1px solid #164d3d; background:#164d3d; color:#fff; margin:.72rem 0 .45rem }
+.pt-secondary { border:1px solid #b5c9b9; background:transparent; color:#1d533d; margin:.42rem 0 }
+.pt-primary:hover { background:#0a392d }
+.pt-secondary:hover,.pt-menulist button:hover,.pt-messages button:hover,.pt-bell:hover { background:#e0ebdb }
+.pt-fields { display:grid; gap:.46rem; margin:1rem 0 }
+.pt-fields > div,.pt-light-card,.pt-date { background:#eaf2e5; border:1px solid #cfe0cc; border-radius:.62rem; padding:.65rem .8rem }
+.pt-fields small,.pt-light-card small,.pt-date small,.pt-ink-card small { display:block; font-size:.74rem }
+.pt-fields strong,.pt-light-card strong,.pt-date strong { display:block; font-size:.92rem }
+.pt-note,.pt-hint,.pt-small-title { font-size:.79rem; color:#4c6659 }
+.pt-note,.pt-small-title,.pt-hint { margin:.72rem 0 .38rem }
+.pt-small-title { font-weight:700; color:#345944 }
+.pt-methods,.pt-type { display:flex; gap:.4rem }
+.pt-methods span { flex:1; background:#e8f0e5; min-height:1.95rem; padding:.32rem; font-size:.78rem !important }
+.pt-type { color:#466250; margin-bottom:.65rem; align-items:center; font-size:.78rem }
+.pt-type > * { padding:.23rem .53rem; border-radius:.34rem; background:#eef3e9 }
+.pt-type button { border:1px solid #a7baab; color:#35523f; min-height:2rem }
+.pt-type [aria-pressed="true"] { border-color:#789960; background:#d9eabf; color:#264d2e }
+.pt-light-card p,.pt-ink-card p { font-size:.8rem; margin-top:.18rem }
+.pt-lines { margin:.55rem 0 }
+.pt-lines > div { display:flex; justify-content:space-between; align-items:baseline; gap:.65rem; border-bottom:1px solid #d5e2d4; padding:.42rem .1rem }
+.pt-lines small { flex-shrink:0; font-size:.75rem; color:#536c5e }
+.pt-lines strong { font-size:.84rem; text-align:right; font-weight:650 }
+.pt-ink-card { color:#eff9ed; background:#174f41; padding:.95rem 1rem; margin:.65rem 0; border-radius:.73rem }
+.pt-ink-card strong { display:block; font:500 1.7rem/1.17 var(--serif); letter-spacing:-.035em; margin-top:.2rem }
+.pt-week { display:flex; justify-content:space-between; text-align:center; font-size:.73rem; padding-top:.48rem; font-variant-numeric:tabular-nums }
+.pt-week > * { min-width:1.68rem; line-height:1.38; padding:.2rem; border-radius:.35rem }
+.pt-week b { background:#24573d; color:white }
+.pt-menulist { margin:.7rem 0 }
+.pt-menulist button,.pt-messages button { display:block; width:100%; border:0; border-bottom:1px solid #d2dfd0; background:transparent; color:#204936; padding:.65rem .15rem; text-align:left; font-size:.88rem; font-weight:620 }
+.pt-home-nav { display:flex; justify-content:space-between; color:#506856; font-size:.74rem; padding:.6rem 0 .15rem }
+.pt-home-nav b { color:#14513a; border-top:2px solid #316740 }
+.pt-location { margin:.7rem 0; background:#e2efdb; text-align:center; padding:.9rem .65rem; border-radius:.68rem }
+.pt-location strong { display:block; font-size:1rem }
+.pt-location p { font-size:.8rem; color:#47664d; margin-top:.2rem }
+.pt-pin { position:relative; display:block; margin:.22rem auto .65rem; width:1.45rem; height:1.45rem; background:#22644c; border-radius:50% 50% 50% 0; transform:rotate(-45deg) }
+.pt-pin::after { position:absolute; content:""; width:.45rem; height:.45rem; top:.5rem; left:.5rem; border-radius:50%; background:#eaf5de }
+.pt-read { display:block; font-size:.78rem !important; margin:-.45rem 0 .2rem auto }
+.pt-read:disabled { color:#5c7364; cursor:default; text-decoration:none }
+.pt-messages button { display:grid; grid-template-columns:1fr auto; column-gap:.35rem; padding:.65rem .1rem }
+.pt-messages span { font-weight:680; line-height:1.2 }
+.pt-messages small { font-size:.64rem; color:#536c5e }
+.pt-messages em { grid-column:1/-1; display:block; font-weight:500; font-size:.77rem; font-style:normal; color:#496253; padding-top:.18rem }
+.pt-new::before { content:""; width:.42rem; height:.42rem; display:inline-block; margin-right:.28rem; background:#357c4b; border-radius:50%; vertical-align:middle }
+.pt-feedback { background:#ecf3e5; border-left:2px solid #648560; padding:.45rem .55rem; font-size:.8rem; color:#254c39; margin-top:.55rem }
+@media (max-width:48rem) {
+  .pt-shell { grid-template-columns:1fr; gap:1.4rem }
+  .pt-guide h2,.pt-intro,.pt-caption { max-width:none }
+  .pt-ready .pt-picker { display:none }
+  .pt-ready .pt-mobile-select { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1rem; margin-top:1.1rem; color:#355743; font-weight:650; font-size:.9rem }
+  .pt-mobile-select select { display:block; min-width:10.8rem; min-height:2.55rem; border:1px solid #849c87; border-radius:.4rem; padding:.4rem 2rem .4rem .7rem; color:#163e31; background:#fcfff9; font-weight:650 }
+  .pt-caption { margin-top:.7rem; font-size:.82rem }
+  .pt-stage { padding:1.6rem .9rem }
+}
+@media (max-width:24rem) {
+  .pt-shell { width:94% }
+  .pt-guide { padding:0 .35rem }
+  .pt-stage { padding:1rem .65rem }
+  .pt-device { border-radius:2rem }
+  .pt-screen { padding-inline:.9rem }
+}
+@media print { .pt-picker,.pt-mobile-select,.pt-stage::before,.pt-stage::after { display:none !important } .pt-stage,.pt-device { box-shadow:none } }
+
+.st-section {
+  --st-navy: #173e49;
+  --st-ink: #193c3a;
+  --st-muted: #4e6665;
+  --st-line: #d4dfd9;
+  padding-block: clamp(3.5rem, 6.4vw, 6.3rem);
+  background: #f0f4ef;
+  border-block: 1px solid var(--rule);
+}
+.st-section [hidden] { display: none !important }
+.st-intro { display: grid; grid-template-columns: 1.15fr 1fr; align-items: end; gap: clamp(1rem, 5vw, 4.5rem) }
+.st-intro > p { max-width: 45ch; margin: 0; color: var(--muted) }
+.st-picker {
+  width: fit-content; max-width: 100%; display: flex;
+  gap: .2rem; padding: .25rem; margin: 1.65rem 0 1.2rem;
+  border: 1px solid #b8cbc1; border-radius: .65rem; background: #fdfefa;
+}
+.st-picker button {
+  appearance: none; border: 0; border-radius: .42rem; cursor: pointer;
+  min-height: 2.7rem; padding: .45rem 1rem; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  background: transparent; color: var(--muted); font: 650 .95rem/1.22 var(--sans);
+}
+.st-picker button[aria-pressed="true"] { color: white; background: var(--forest) }
+.st-picker button[aria-pressed="false"]:hover { color: var(--forest); background: var(--mint) }
+.st-picker svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+.st-section :is(button,select):focus-visible { outline: 3px solid #ba682b; outline-offset: 2px }
+.st-window { overflow: hidden; min-width: 0; border: 1px solid #b9cec4; border-radius: .9rem; background: #fcfdfa; box-shadow: 0 .7rem 1.85rem -.75rem #12332c27; color: var(--st-ink) }
+.st-window + .st-window { margin-top: 1rem }
+.st-window[hidden] + .st-window { margin-top: 0 }
+.st-bar { padding: .75rem clamp(.8rem, 2.2vw, 1.8rem); display: flex; gap: .7rem; align-items: center; justify-content: space-between; background: var(--st-navy); color: #fff }
+.st-brand { display: flex; align-items: center; gap: .7rem; min-width: 0; line-height: 1.2 }
+.st-brand img { display: block; width: 1.8rem; height: auto; filter: invert(1); mix-blend-mode: screen }
+.st-brand strong { font: 625 1.02rem/1.22 var(--sans); letter-spacing: -.018em }
+.st-sample { flex-shrink: 0; font-size: .76rem; font-weight: 650; line-height: 1.4; color: #e0f0eb; padding: .22rem .54rem; border: 1px solid #77959a; border-radius: .3rem }
+.st-body { padding: clamp(1rem, 2.4vw, 2.1rem) }
+.st-window-head { display: flex; align-items: end; justify-content: space-between; gap: .8rem; margin: 0 0 1.25rem }
+.st-context { margin: 0 0 .18rem; color: var(--st-muted); font-size: .89rem; font-weight: 620 }
+.st-window h3 { margin: 0; color: var(--st-ink); font: 670 clamp(1.55rem, 2.2vw, 2.1rem)/1.18 var(--sans); letter-spacing: -.045em }
+.st-metadata { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: .4rem .65rem; color: var(--st-muted); font-size: .87rem; line-height: 1.5; margin: 0 }
+.st-metadata span { padding-left: .65rem; border-left: 1px solid #9bb1a8 }
+.st-board { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(13rem, 1fr); gap: 1.15rem; align-items: start }
+.st-register { min-width: 0; background: white; border: 1px solid var(--st-line); border-radius: .55rem; overflow: hidden; font-variant-numeric: tabular-nums }
+.st-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .45rem .75rem; min-height: 3.65rem; padding: .65rem 1rem; border-bottom: 1px solid var(--st-line) }
+.st-reg-title { font-size: 1rem; font-weight: 670; line-height: 1.3 }
+.st-filter { display: inline-flex; align-items: center; gap: .45rem; color: var(--st-muted); font-size: .83rem; font-weight: 570 }
+.st-filter select {
+  appearance: none; padding: .3rem 1.65rem .3rem .55rem; border: 1px solid #aebfb9; border-radius: .35rem; cursor: pointer;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%232b5049' stroke-linecap='round' stroke-width='1.5' d='m4 6 4 4 4-4'/%3E%3C/svg%3E") center right .4rem/.8rem no-repeat;
+  color: var(--st-ink); font: inherit; min-height: 2.15rem;
+}
+.st-table { width: 100%; border-collapse: collapse; text-align: left; color: var(--st-ink); font-size: .93rem; line-height: 1.35 }
+.st-table :is(th,td) { padding: .66rem .6rem; vertical-align: middle; font-weight: 430 }
+.st-table :is(th,td):first-child { padding-inline-start: 1rem }
+.st-table :is(th,td):last-child { padding-inline-end: 1rem }
+.st-table thead th { background: #edf3ef; color: #385551; font-size: .82rem; font-weight: 650 }
+.st-table tr + tr { border-top: 1px solid #e2eae5 }
+.st-table th[scope="row"] { font-weight: 630 }
+.st-order { color: var(--st-muted); width: 8% }
+.st-status { display: inline-block; padding: .2rem .53rem; border-radius: .3rem; font-weight: 640; font-size: .79rem; line-height: 1.3 }
+.st-consult { background: #dceee1; color: #17503b }
+.st-waiting { background: #fbecd0; color: #70460d }
+.st-booked { background: #e5edf6; color: #365577 }
+.st-absent { background: #f5e4e1; color: #773f36 }
+.st-table-note, .st-list-count { color: var(--st-muted); font-size: .81rem; line-height: 1.4 }
+.st-list-count { border-top: 1px solid var(--st-line); padding: .6rem 1rem; margin: 0; background: #fafcf9 }
+.st-notes { background: #e9f0e9; border-radius: .55rem; padding: clamp(.95rem, 1.6vw, 1.4rem) }
+.st-notes h4 { margin: 0 0 .55rem; font-size: 1.03rem; line-height: 1.4; color: var(--st-ink) }
+.st-notes dl { margin: 0 }
+.st-notes dl > div { border-top: 1px solid #c8d8cd; padding: .68rem 0 }
+.st-notes dl > div:last-child { padding-bottom: .1rem }
+.st-notes dt { color: var(--st-ink); font-size: .92rem; font-weight: 670 }
+.st-notes dd { margin: .22rem 0 0; color: #425e53; font-size: .88rem; line-height: 1.46 }
+.st-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 0 0 1.15rem; border: 1px solid var(--st-line); border-radius: .55rem; overflow: hidden; background: white }
+.st-metrics > div { padding: .8rem clamp(.65rem, 1.45vw, 1.2rem); border-right: 1px solid var(--st-line) }
+.st-metrics > div:last-child { border-right: 0; background: #eaf2e9 }
+.st-metrics dt { color: var(--st-muted); font-size: .85rem; font-weight: 620 }
+.st-metrics dd { margin: .25rem 0 0; color: var(--st-ink); font: 630 clamp(1.55rem,2.7vw,2.45rem)/1.14 var(--sans); letter-spacing: -.045em; font-variant-numeric: tabular-nums }
+.st-metrics small { font-size: .42em; color: var(--st-muted); letter-spacing: 0 }
+.st-wait-val { display: flex; align-items: center; gap: .55rem }
+.st-wait-val i { display: block; height: .5rem; width: clamp(1.3rem, 6vw, 5rem); border-radius: .18rem; background: linear-gradient(to right,#477b68 calc(var(--st-minutes) * 1.25%),#e9efeb 0) }
+.st-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+@media (max-width: 58rem) {
+  .st-board { grid-template-columns: 1fr }
+  .st-notes dl { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem }
+}
+@media (max-width: 44rem) {
+  .st-intro { grid-template-columns: 1fr; gap: .75rem }
+  .st-window-head { align-items: start; flex-direction: column; gap: .35rem }
+  .st-metadata { justify-content: start }
+  .st-body { padding: .9rem }
+  .st-notes dl { grid-template-columns: 1fr; gap: 0 }
+  .st-metrics { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .st-metrics > div:nth-child(2) { border-right: 0 }
+  .st-metrics > div:nth-child(-n+2) { border-bottom: 1px solid var(--st-line) }
+  .st-table :is(th,td) { padding: .6rem .45rem }
+  .st-table :is(th,td):first-child { padding-inline-start: .65rem }
+  .st-table :is(th,td):last-child { padding-inline-end: .65rem }
+  .st-tools,.st-list-count { padding-inline: .65rem }
+  .st-filter span { display: none }
+}
+@media (max-width: 32rem) {
+  .st-section .shell { width: 92% }
+  .st-order { display: none }
+  .st-appts :is(th,td):nth-child(2) { padding-inline-start: .55rem }
+  .st-table { font-size: .83rem }
+  .st-table thead th { font-size: .78rem }
+  .st-wait-val i { display: none }
+  .st-picker button { padding-inline: .75rem }
+  .st-unit { display: block }
+  .st-status { font-size: .75rem; padding: .18rem .3rem }
+}
+@media (max-width: 22rem) {
+  .st-body { padding: .75rem .5rem }
+  .st-table :is(th,td) { padding-inline: .24rem }
+  .st-picker button { gap: .3rem; font-size: .88rem }
+  .st-brand { gap: .4rem }
+  .st-brand img { width: 1.4rem }
+}
+@media print {
+  .st-picker, .st-filter { display: none !important }
+  .st-window[hidden], .st-table tr[hidden] { display: revert !important }
+  .st-board { display: block }
+  .st-window { overflow: visible; margin-top: 1rem; box-shadow: none }
+}
+
+.wf-section { background: #f4f7f1; border-block: 1px solid #cedbd0 }
+.wf-intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(16rem,.55fr); align-items: end; gap: 2rem; margin-bottom: 1.65rem }
+.wf-intro > p { color: var(--muted); max-width: 38ch; margin-bottom: .15rem }
+.wf-tabs { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1rem }
+.wf-tabs a { display: inline-flex; align-items: center; justify-content: center; min-height: 2.8rem; padding: .43rem 1.02rem; border: 1px solid #a8bfb0; border-radius: 2rem; color: var(--forest); font-size: .94rem; font-weight: 650; text-decoration: none; transition: background-color .15s, color .15s }
+.wf-tabs a[aria-selected="true"] { background: var(--forest); color: #fff; border-color: var(--forest) }
+.wf-tabs a:hover:not([aria-selected="true"]) { background: #e2ecdf }
+.wf-panel { overflow: hidden; background: #fff; border: 1px solid #c0d2c4; border-radius: .85rem; margin-block: .8rem 0; box-shadow: 0 .45rem 1.8rem #153e2f08 }
+.wf-panel[hidden] { display: none }
+.wf-panel > header { padding: clamp(1.1rem,2.2vw,1.85rem) clamp(1rem,2.75vw,2.2rem) .45rem }
+.wf-panel > header h3 { font-family: var(--serif); font-size: clamp(1.55rem,2.65vw,2.2rem); letter-spacing: -.045em; font-weight: 500 }
+.wf-panel > header p { margin-top: .34rem; color: var(--muted); max-width: 78ch; font-size: 1rem }
+.wf-canvas { margin: .75rem clamp(.75rem,1.75vw,1.55rem) 1.35rem }
+.wf-drawing { display: block; width: 100%; height: auto; color: var(--forest); font-family: var(--sans) }
+.wf-phase { fill: #37564b; font-weight: 650; font-size: 15px }
+.wf-lane-a { fill: #eef4ee }
+.wf-lane-b { fill: #f8faf6 }
+.wf-divider { stroke: #c4d4c7; fill: none; stroke-width: 1 }
+.wf-actor { font-size: 16px; font-weight: 700; fill: #163f34 }
+.wf-line { fill: none; stroke: #47786b; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+.wf-alt { stroke-dasharray: 4 4 }
+.wf-path-label { fill: #36584b; font-size: 14px; font-weight: 600 }
+.wf-node rect { fill: #fff; stroke: #a8c0b0; stroke-width: 1.2 }
+.wf-node text { fill: #173f34; font-size: 16px; font-weight: 600 }
+.wf-key rect { fill: var(--forest); stroke: var(--forest) }
+.wf-key text { fill: white }
+.wf-outcome rect { fill: #e5f2c3; stroke: #a8c27c }
+.wf-alternative rect { fill: #fff8e9; stroke: #d0ba8f }
+.wf-note { margin: 0; padding: .95rem clamp(1rem,2.75vw,2.2rem) 1.1rem; border-top: 1px solid #d5dfd5; color: var(--muted); font-size: .94rem; line-height: 1.55; background: #fbfcf8 }
+.wf-note strong { color: var(--forest); margin-right: .48rem }
+.wf-small { display: none }
+.wf-boundary { margin: 1.35rem clamp(.3rem,1vw,.7rem) .5rem; --wf-roles-width: minmax(9.5rem,.38fr) }
+.wf-role-labels, .wf-map > div, .wf-external { display: grid; grid-template-columns: var(--wf-roles-width) minmax(0,1fr) }
+.wf-role-labels { color: var(--forest); align-items: end; font-size: .92rem; font-weight: 700 }
+.wf-role-labels > span { padding: .55rem 0 }
+.wf-role-labels > strong { padding: .55rem 1.15rem; border: 1.5px solid #548570; border-bottom: 0; border-radius: .55rem .55rem 0 0; background: #e7f0e5 }
+.wf-map { margin: 0 }
+.wf-map dt { align-self: center; position: relative; margin: 0 .9rem 0 0; color: var(--forest); font-size: .95rem }
+.wf-map dt::after { position: absolute; content: ""; width: .72rem; right: -.85rem; top: 50%; border-top: 1.5px solid #548570 }
+.wf-map dd { margin: 0; padding: .65rem 1.15rem; border-inline: 1.5px solid #548570; border-top: 1px solid #d0ddd1; color: #2d4d40; background: #f6faf4; font-size: .97rem }
+.wf-map div:last-child dd { border-bottom: 1.5px solid #548570; border-radius: 0 0 .55rem .55rem }
+.wf-external { margin-top: 1.05rem; align-items: center }
+.wf-external > span { font-size: .92rem; font-weight: 650; color: var(--muted) }
+.wf-external > div { position: relative; padding: .65rem 1.15rem; border: 1px dashed #8da79a; border-radius: .5rem; background: #f9faf7 }
+.wf-external > div::before { content: ""; position: absolute; top: -1.12rem; left: 1.2rem; height: 1.1rem; border-left: 2px solid #548570 }
+.wf-external strong { color: var(--forest); font-size: .98rem }
+.wf-external p { color: var(--muted); font-size: .95rem }
+@media (max-width: 56rem) {
+  .wf-intro { display: block }
+  .wf-intro > p { margin: .85rem 0 0; max-width: 58ch }
+  .wf-drawing { display: none }
+  .wf-small { display: block }
+  .wf-canvas { margin: .9rem 1rem 1.1rem }
+  .wf-handovers, .wf-state-list { list-style: none; margin: 0; padding: 0 }
+  .wf-handovers li, .wf-state-list li { position: relative; display: grid; grid-template-columns: minmax(7.25rem,.32fr) 1fr; padding: .6rem .75rem .6rem 1.4rem; gap: .65rem; align-items: baseline; border-bottom: 1px solid #d8e4d9; color: #294a3b; line-height: 1.45; font-size: .95rem }
+  .wf-handovers li::before, .wf-state-list li::before { content: ""; position: absolute; top: 1.05rem; left: .28rem; width: .52rem; height: .52rem; background: var(--green); border-radius: 50% }
+  .wf-handovers li:not(:last-child)::after, .wf-state-list li:not(:last-child)::after { content: ""; position: absolute; top: 1.5rem; height: calc(100% - .4rem); left: .5rem; border-left: 1.5px solid #90ad98 }
+  .wf-handovers li:last-child,.wf-state-list li:last-child { border: 0 }
+  .wf-handovers li > span, .wf-state-list li > strong { color: var(--forest); font-weight: 700 }
+  .wf-state-list li > span { color: #695036; border-left: 2px solid #c7a967; padding-left: .75rem }
+}
+@media (max-width: 36rem) {
+  .wf-intro { margin-bottom: 1rem }
+  .wf-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .4rem }
+  .wf-tabs a { padding: .4rem .55rem }
+  .wf-handovers li { display: block; padding-right: .2rem }
+  .wf-handovers li > span { display: block; font-size: .88rem; margin-bottom: .12rem }
+  .wf-boundary { --wf-roles-width: minmax(5.3rem,.48fr); margin-inline: 0 }
+  .wf-map dt { font-size: .88rem; line-height: 1.3; margin-right: .8rem }
+  .wf-map dd,.wf-external > div { padding: .6rem .65rem; font-size: .93rem }
+  .wf-role-labels > strong { padding-left: .65rem }
+  .wf-state-list li { grid-template-columns: minmax(0, .85fr) minmax(0,1fr); padding-right: 0 }
+}
+@media print {
+  .wf-panel[hidden] { display: block }
+  .wf-tabs { display: none }
+  .wf-panel { break-inside: avoid; box-shadow: none }
+}
+
   </style>
 </head>
 <body id="top">
@@ -159,7 +484,7 @@
     <div class="shell mast-inner">
       <a class="brand" href="#top"><img class="brand-mark" src="gp1-logo.png" width="289" height="258" alt="">Wait Well System</a>
       <nav aria-label="Page sections">
-        <a href="#visit">Patient journey</a><a href="#roles">Clinic roles</a><a href="#requirements">Requirements</a><a href="#rollout">Rollout</a>
+        <a href="#patient-app">Patient app</a><a href="#staff-views">Staff views</a><a href="#workflows">Workflows</a><a href="#requirements">Requirements</a><a href="#rollout">Rollout</a>
       </nav>
     </div>
   </header>
@@ -169,40 +494,237 @@
         <div class="hero-copy">
           <p class="eyebrow">ABC Health Centre · Hong Kong</p>
           <h1 id="overview-title"><span>From booking</span> to <em>your turn.</em></h1>
-          <p class="hero-lead">A proposed patient app and staff dashboard for ABC Health Centre’s seven clinics. Patients can book a visit and follow the queue while reception keeps using its existing booking system.</p>
-          <div class="actions"><a class="button" href="#visit">Explore the patient journey</a><a class="quiet-link" href="#requirements">View requirements</a></div>
+          <p class="hero-lead">A proposed patient app, front-desk console and management dashboard for ABC Health Centre’s seven clinics. Patients can book a visit and follow the queue while reception keeps using its existing booking system.</p>
+          <div class="actions"><a class="button" href="#patient-app">Explore the patient app</a><a class="quiet-link" href="#requirements">View requirements</a></div>
         </div>
         <div class="hero-art">
           <div class="slip"><div class="slip-head"><span class="ticket-label">Virtual queue ticket</span><span class="queue-symbol" aria-hidden="true"></span></div><p>Your place in line<br>and your estimated wait</p></div>
         </div>
       </div>
     </section>
-    <section class="section" id="visit" aria-labelledby="visit-title">
-      <div class="shell">
-        <p class="eyebrow">Patient journey</p>
-        <h2 id="visit-title">How a visit works</h2>
-        <ol class="steps">
-          <li><h3>Arrange an appointment</h3><p>Book, reschedule or cancel a visit in the app. Check your appointment details and receive a reminder before you arrive.</p></li>
-          <li><h3>Check in at the clinic</h3><p>Confirm arrival with a one-time location check or scan the QR code at reception to receive a virtual queue ticket.</p></li>
-          <li><h3>Follow the queue</h3><p>See your place in the queue and your estimated wait. An alert lets you know when your turn is approaching.</p></li>
-        </ol>
+<section id="patient-app" class="pt-section" aria-labelledby="pt-title">
+  <span id="visit" aria-hidden="true"></span>
+  <div class="pt-shell">
+    <div class="pt-guide">
+      <p class="pt-kicker">Patient app</p>
+      <h2 id="pt-title">Inside the patient app</h2>
+      <p class="pt-intro">Explore the proposed screens, from choosing a clinic to seeing how many people are ahead of you.</p>
+      <div class="pt-picker" aria-label="Choose a patient app screen">
+        <button type="button" data-pt-screen="login">Sign in</button>
+        <button type="button" data-pt-screen="home">Home</button>
+        <button type="button" data-pt-screen="booking">Book a visit</button>
+        <button type="button" data-pt-screen="appointment">Appointment</button>
+        <button type="button" data-pt-screen="change">Change or cancel</button>
+        <button type="button" data-pt-screen="checkin">Check-in</button>
+        <button type="button" data-pt-screen="queue" aria-pressed="true">Queue ticket</button>
+        <button type="button" data-pt-screen="notifications">Notifications</button>
       </div>
-    </section>
-    <section class="section roles-area" id="roles" aria-labelledby="roles-title">
-      <div class="shell split">
-        <div>
-          <p class="eyebrow">Clinic roles</p>
-          <h2 id="roles-title">Behind the front desk</h2>
-          <p class="intro">Patients who prefer to book in person can still do so. The staff dashboard supports the people coordinating each visit.</p>
+      <label class="pt-mobile-select">Preview screen
+        <select aria-label="Choose a patient app screen">
+          <option value="login">Sign in</option><option value="home">Home</option>
+          <option value="booking">Book a visit</option><option value="appointment">Appointment</option>
+          <option value="change">Change or cancel</option><option value="checkin">Check-in</option>
+          <option value="queue" selected>Queue ticket</option><option value="notifications">Notifications</option>
+        </select>
+      </label>
+      <p class="pt-caption">Interactive design preview with sample appointment and queue data.</p>
+    </div>
+    <div class="pt-stage">
+      <div class="pt-device" role="group" aria-label="Patient app preview">
+        <div class="pt-device-top" aria-hidden="true"><span>9:41</span><i></i><b>▮▮▮</b></div>
+        <div class="pt-app-head"><img src="gp1-logo.png" alt="" width="29" height="26"><b>Wait Well</b><button type="button" data-pt-go="notifications" class="pt-bell" aria-label="Preview notifications"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M5 16.5h14c-2-2-2-3.2-2-6.2a5 5 0 0 0-10 0c0 3 0 4.2-2 6.2Zm5 2a2.1 2.1 0 0 0 4 0"/></svg></button></div>
+        <div class="pt-content" id="pt-preview">
+          <article class="pt-screen" data-pt-view="login" aria-labelledby="pt-login-title">
+            <p class="pt-micro">Patient access</p><h3 id="pt-login-title">Welcome back</h3>
+            <p class="pt-sub">Sign in to manage your visits.</p>
+            <div class="pt-fields"><div><small>Email address</small><strong>patient@example.com</strong></div><div><small>Password</small><span aria-label="Sample masked password">••••••••</span></div></div>
+            <button type="button" class="pt-primary" data-pt-go="home">Preview sign-in</button>
+            <p class="pt-note">Other sign-in options</p><div class="pt-methods"><span>Google</span><span>Facebook</span></div>
+            <p class="pt-hint">New patients can sign up. Registered patients can recover their password.</p>
+          </article>
+          <article class="pt-screen" data-pt-view="home" aria-labelledby="pt-home-title">
+            <p class="pt-micro">Patient home</p><h3 id="pt-home-title">Your visits</h3>
+            <div class="pt-ink-card"><small>Next appointment</small><strong>Mon 30 Nov</strong><p>17:00 · Mong Kok Centre</p></div>
+            <div class="pt-menulist"><button type="button" data-pt-go="booking">Make an appointment</button><button type="button" data-pt-go="appointment">View appointment</button><button type="button" data-pt-go="change">Change or cancel</button><button type="button" data-pt-go="checkin">Check in</button><button type="button" data-pt-go="queue">View queue status</button></div>
+            <div class="pt-home-nav"><span>See doctor</span><span>Health check</span><b>Home</b></div>
+          </article>
+          <article class="pt-screen" data-pt-view="booking" aria-labelledby="pt-booking-title">
+            <p class="pt-micro">New appointment</p><h3 id="pt-booking-title">Book a visit</h3>
+            <div class="pt-lines"><div><small>Department</small><strong>General outpatient</strong></div><div><small>Centre</small><strong>Mong Kok</strong></div><div><small>Doctor</small><strong>Dr Lee</strong></div></div>
+            <p class="pt-small-title">Appointment type</p><div class="pt-type"><button type="button" data-pt-type="Normal" aria-pressed="true">Normal</button><button type="button" data-pt-type="Expedited" aria-pressed="false">Expedited</button></div>
+            <div class="pt-date"><small>Selected date</small><strong>Monday, 30 November</strong><div class="pt-week" aria-label="Monday 30 November selected"><b>M<br>30</b><span>T<br>1</span><span>W<br>2</span><span>T<br>3</span><span>F<br>4</span></div></div>
+            <div class="pt-lines"><div><small>Time slot</small><strong>17:00</strong></div></div>
+            <button type="button" class="pt-primary" data-pt-go="appointment">Preview confirmation</button>
+          </article>
+          <article class="pt-screen" data-pt-view="appointment" aria-labelledby="pt-appointment-title">
+            <p class="pt-micro">Appointment details</p><h3 id="pt-appointment-title">Your appointment</h3>
+            <div class="pt-ink-card"><small data-pt-appointment-status>Scheduled visit</small><strong>Mon 30 Nov</strong><p>17:00 · Mong Kok Centre</p></div>
+            <div class="pt-lines"><div><small>Doctor</small><strong>Dr Lee</strong></div><div><small>Visit type</small><strong data-pt-visit-type>Normal</strong></div><div><small>Patient</small><strong>Sample patient</strong></div><div data-pt-queue-line hidden><small>Queue number</small><strong>362</strong></div></div>
+            <button type="button" class="pt-primary" data-pt-appointment-next data-pt-go="checkin">Open check-in</button>
+            <button type="button" class="pt-secondary" data-pt-go="change">Change or cancel</button>
+          </article>
+          <article class="pt-screen" data-pt-view="change" aria-labelledby="pt-change-title">
+            <p class="pt-micro">Manage a visit</p><h3 id="pt-change-title">Change or cancel</h3>
+            <div class="pt-light-card"><small>Current appointment</small><strong>Mon 30 Nov · 17:00</strong><p>Mong Kok Centre · Dr Lee</p></div>
+            <div data-pt-change-options><p class="pt-small-title">Reschedule</p>
+            <div class="pt-lines"><div><small>New centre</small><strong>Mong Kok</strong></div><div><small>New date</small><strong>Tue 1 Dec</strong></div><div><small>New time</small><strong>10:15</strong></div></div>
+            <p class="pt-hint">Change or cancel up to two hours before the appointment. After that, contact reception.</p>
+            <div class="pt-change-actions"><button type="button" class="pt-primary" data-pt-change="reschedule">Preview reschedule</button><button type="button" class="pt-secondary" data-pt-change="cancel">Preview cancellation</button></div>
+            <p class="pt-feedback" hidden role="status" data-pt-change-note></p></div><div data-pt-change-closed hidden><p class="pt-hint">You have already checked in for this visit. The two-hour window for changes has closed. Please contact Mong Kok reception.</p><button type="button" class="pt-secondary" data-pt-go="appointment">Back to appointment</button></div>
+          </article>
+          <article class="pt-screen" data-pt-view="checkin" aria-labelledby="pt-checkin-title">
+            <p class="pt-micro">Arrival</p><h3 id="pt-checkin-title">Clinic check-in</h3>
+            <div class="pt-light-card"><small>Today’s appointment</small><strong>Mong Kok Centre</strong><p>Mon 30 Nov · 17:00 · Dr Lee</p></div>
+            <div class="pt-location"><span class="pt-pin" aria-hidden="true"></span><strong data-pt-location-title>Near the clinic</strong><p data-pt-location-text>A one-time location check confirms your arrival.</p></div>
+            <button type="button" class="pt-primary" data-pt-arrival data-pt-go="queue">Check in &amp; view ticket</button>
+            <button type="button" class="pt-secondary" data-pt-location-toggle>Preview an out-of-range check</button><p class="pt-hint">Location is optional. Reception can verify your arrival with the clinic QR code.</p>
+          </article>
+          <article class="pt-screen" data-pt-view="queue" aria-labelledby="pt-queue-title">
+            <p class="pt-micro">Mong Kok Centre</p><h3 id="pt-queue-title">Your queue ticket</h3>
+            <div class="pt-pass"><div class="pt-pass-top"><span>Virtual ticket</span><span class="pt-status" data-pt-status>In queue</span></div><div class="pt-pass-num"><small>Queue number</small><strong>362</strong></div><div class="pt-pass-rule"></div><div class="pt-pass-metrics"><div><strong data-pt-wait>35 <i>min</i></strong><small>Estimated wait</small></div><div><strong data-pt-ahead>3</strong><small>People ahead</small></div></div></div>
+            <div class="pt-update"><span data-pt-age>Updated 2 min ago</span><button type="button" data-pt-refresh>Refresh</button></div>
+            <button type="button" class="pt-primary" data-pt-go="appointment">View my appointment</button>
+            <button type="button" class="pt-secondary" data-pt-contact aria-expanded="false" aria-controls="pt-contact-note">Contact centre</button>
+            <p class="pt-hint" hidden id="pt-contact-note">Mong Kok reception handles check-in and appointment enquiries.</p>
+          </article>
+          <article class="pt-screen" data-pt-view="notifications" aria-labelledby="pt-notifications-title">
+            <p class="pt-micro">Patient messages</p><h3 id="pt-notifications-title">Notifications</h3>
+            <button type="button" class="pt-read" data-pt-read>Mark all as read</button>
+            <div class="pt-messages">
+              <button type="button" data-pt-go="queue" data-pt-call><span class="pt-new">Your turn is here</span><small>Now</small><em>Please go to the consultation room.</em></button>
+              <button type="button" data-pt-go="queue"><span>Queue updated</span><small>10 min ago</small><em>Check your estimated wait.</em></button>
+              <button type="button" data-pt-go="checkin"><span>Ready to check in</span><small>1 hr ago</small><em>Check in when you arrive at the centre.</em></button>
+              <button type="button" data-pt-go="appointment"><span>Appointment reminder</span><small>Yesterday</small><em>Your visit is at Mong Kok Centre.</em></button>
+              <button type="button" data-pt-go="appointment"><span>Booking confirmed</span><small>Earlier</small><em>View your appointment details.</em></button>
+            </div>
+          </article>
         </div>
-        <dl class="roles">
-          <div><dt>Front-desk nurses</dt><dd>Verify arrivals, call ticket numbers and adjust queue priority. Record missed appointments and follow up with patients.</dd></div>
-          <div><dt>Centre managers</dt><dd>Coordinate doctor rotas across the seven clinics, monitor queues and review missed-appointment statistics.</dd></div>
-          <div><dt>Doctors</dt><dd>Consultations continue in person. Doctors who use WWS can view their own rota and request a schedule change.</dd></div>
-          <div><dt>IT support</dt><dd>Coordinate access to the desktop booking system, monitor data exchanges and help resolve differences between appointment records.</dd></div>
-        </dl>
+        <div class="pt-device-base" aria-hidden="true"></div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
+<section id="staff-views" class="st-section" aria-labelledby="st-title">
+  <div class="shell">
+    <div class="st-intro">
+      <div>
+        <p class="eyebrow">Clinic workspaces</p>
+        <h2 id="st-title">At the desk and across clinics</h2>
+      </div>
+      <p>Reception follows each appointment as it happens. Managers compare queues, waiting times and missed visits across centres. Explore both proposed screens with sample data.</p>
+    </div>
+    <div class="st-picker" role="group" aria-label="Choose a staff workspace" hidden>
+      <button type="button" data-st-target="st-desk" aria-controls="st-desk" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M3 9h18"/></svg>Front desk
+      </button>
+      <button type="button" data-st-target="st-management" aria-controls="st-management" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16v-5m6 5V4m6 12V8"/></svg>Management
+      </button>
+    </div>
+    <article class="st-window" id="st-desk" aria-labelledby="st-desk-name">
+      <header class="st-bar">
+        <div class="st-brand"><img src="gp1-logo.png" width="31" height="28" alt=""><strong id="st-desk-name">Front-desk console</strong></div>
+        <span class="st-sample">Sample data</span>
+      </header>
+      <div class="st-body">
+        <div class="st-window-head">
+          <div><p class="st-context">Mong Kok centre</p><h3>Daily appointments</h3></div>
+          <p class="st-metadata"><time datetime="2026-11-30">30 Nov 2026</time><span>Dr Lee</span></p>
+        </div>
+        <div class="st-board">
+          <div class="st-register">
+            <div class="st-tools">
+              <strong class="st-reg-title">Appointment list</strong>
+              <label class="st-filter" hidden><span>Status</span>
+                <select id="st-filter" aria-label="Filter sample appointments by status">
+                  <option value="all">All statuses</option><option value="booked">Booked</option><option value="waiting">Waiting</option><option value="consultation">In consultation</option><option value="no-show">No-show</option>
+                </select>
+              </label>
+            </div>
+            <table class="st-table st-appts">
+              <caption class="st-sr">Sample daily appointment list for Dr Lee at Mong Kok, in slot order. Visit labels are anonymous.</caption>
+              <thead><tr><th scope="col" class="st-order">No.</th><th scope="col">Visit</th><th scope="col">Slot</th><th scope="col">Check-in</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr data-st-status="consultation"><td class="st-order">01</td><th scope="row">Visit A</th><td>10:00</td><td>09:38</td><td><span class="st-status st-consult">In consultation</span></td></tr>
+                <tr data-st-status="waiting"><td class="st-order">02</td><th scope="row">Visit B</th><td>10:15</td><td>09:51</td><td><span class="st-status st-waiting">Waiting</span></td></tr>
+                <tr data-st-status="booked"><td class="st-order">03</td><th scope="row">Visit C</th><td>10:30</td><td>—</td><td><span class="st-status st-booked">Booked</span></td></tr>
+                <tr data-st-status="waiting"><td class="st-order">04</td><th scope="row">Visit D</th><td>10:45</td><td>10:02</td><td><span class="st-status st-waiting">Waiting</span></td></tr>
+                <tr data-st-status="booked"><td class="st-order">05</td><th scope="row">Visit E</th><td>11:00</td><td>—</td><td><span class="st-status st-booked">Booked</span></td></tr>
+                <tr data-st-status="no-show"><td class="st-order">06</td><th scope="row">Visit F</th><td>11:15</td><td>10:20</td><td><span class="st-status st-absent">No-show</span></td></tr>
+              </tbody>
+            </table>
+            <p class="st-list-count" id="st-count" role="status">6 appointments shown</p>
+          </div>
+          <aside class="st-notes" aria-label="Front-desk functions">
+            <h4>At reception</h4>
+            <dl>
+              <div><dt>Manage the queue</dt><dd>Check patients in manually, change the order and adjust waiting estimates when a session runs late.</dd></div>
+              <div><dt>Review missed visits</dt><dd>Mark no-shows individually or in a batch. A supervisor can reverse a mark on the same day.</dd></div>
+              <div><dt>Trace changes</dt><dd>Manual actions record the nurse ID, time and previous value.</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </article>
+    <article class="st-window" id="st-management" aria-labelledby="st-management-name">
+      <header class="st-bar">
+        <div class="st-brand"><img src="gp1-logo.png" width="31" height="28" alt=""><strong id="st-management-name">Management dashboard</strong></div>
+        <span class="st-sample">Sample data</span>
+      </header>
+      <div class="st-body">
+        <div class="st-window-head">
+          <div><p class="st-context">All centres</p><h3>Service overview</h3></div>
+          <p class="st-metadata"><time datetime="2026-11-30">30 Nov 2026</time></p>
+        </div>
+        <dl class="st-metrics">
+          <div><dt>Bookings</dt><dd>386</dd></div>
+          <div><dt>Checked in</dt><dd>291</dd></div>
+          <div><dt>No-shows</dt><dd>24 <small>6.2%</small></dd></div>
+          <div><dt>Average wait</dt><dd>68 <small>min</small></dd></div>
+        </dl>
+        <div class="st-board">
+          <div class="st-register">
+            <div class="st-tools"><strong class="st-reg-title">Centre comparison</strong><span class="st-table-note">Five centres shown</span></div>
+            <table class="st-table st-centres">
+              <caption class="st-sr">Queue sizes, average waits in minutes and no-shows for five sample centres.</caption>
+              <thead><tr><th scope="col">Centre</th><th scope="col">Queue</th><th scope="col">Avg wait <span class="st-unit">(min)</span></th><th scope="col">No-shows</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Mong Kok</th><td>12</td><td><span class="st-wait-val"><i style="--st-minutes:72" aria-hidden="true"></i>72</span></td><td>6</td></tr>
+                <tr><th scope="row">Tsim Sha Tsui</th><td>9</td><td><span class="st-wait-val"><i style="--st-minutes:68" aria-hidden="true"></i>68</span></td><td>3</td></tr>
+                <tr><th scope="row">Sham Shui Po</th><td>7</td><td><span class="st-wait-val"><i style="--st-minutes:55" aria-hidden="true"></i>55</span></td><td>2</td></tr>
+                <tr><th scope="row">Kwun Tong</th><td>11</td><td><span class="st-wait-val"><i style="--st-minutes:70" aria-hidden="true"></i>70</span></td><td>5</td></tr>
+                <tr><th scope="row">Sha Tin</th><td>8</td><td><span class="st-wait-val"><i style="--st-minutes:64" aria-hidden="true"></i>64</span></td><td>4</td></tr>
+              </tbody>
+            </table>
+            <p class="st-list-count">Group totals include all seven clinics.</p>
+          </div>
+          <aside class="st-notes" aria-label="Management functions">
+            <h4>Across centres</h4>
+            <dl>
+              <div><dt>Review operations</dt><dd>Compare bookings, arrivals, no-show rates and average waits. Inspect an individual centre’s queue.</dd></div>
+              <div><dt>Plan the weekly rota</dt><dd>Check doctor schedules for conflicts and review the effect of changes on existing bookings.</dd></div>
+              <div><dt>Export statistics</dt><dd>Authorised staff can export waiting-time and no-show statistics.</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="wf-section section" id="workflows" aria-labelledby="wf-heading">
+<div class="shell"><div class="wf-intro"><div><p class="eyebrow">Clinic workflows</p><h2 id="wf-heading">How the system works</h2></div><p>Follow the handoffs between patients, clinic staff and the booking system.</p></div>
+<div class="wf-tabs" aria-label="Workflow diagrams"><a id="wf-tab-booking" href="#wf-panel-booking">Booking</a><a id="wf-tab-arrival" href="#wf-panel-arrival">Arrival &amp; queue</a><a id="wf-tab-state" href="#wf-panel-state">Visit status</a><a id="wf-tab-roles" href="#wf-panel-roles">Roles &amp; systems</a></div>
+<article id="wf-panel-booking" class="wf-panel" aria-labelledby="wf-tab-booking"><header><h3>How a booking is confirmed</h3><p>The clinic’s booking system makes the final decision on each slot.</p></header><div class="wf-canvas"><svg class="wf-drawing" role="img" aria-labelledby="wf-booking-title wf-booking-desc" viewBox="0 0 1100 362" xmlns="http://www.w3.org/2000/svg">
+<title id="wf-booking-title">Booking handoffs</title><desc id="wf-booking-desc">The patient chooses a centre and doctor. WWS shows available times from the latest five-minute sync. The patient selects a time. WWS rechecks it with the legacy system. If taken, the app refreshes the slots. Otherwise the legacy system returns a reference, which WWS stores before sending confirmation. A counter cancellation releases the slot in the legacy system.</desc>
+<defs><marker id="wf-booking-tip" viewBox="0 0 9 8" refX="7.3" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path fill="#47786b" d="M0 0 8 4 0 8Z"/></marker></defs><text class="wf-phase" x="258" y="28" text-anchor="middle">Find a session</text><text class="wf-phase" x="496" y="28" text-anchor="middle">Choose a time</text><text class="wf-phase" x="729" y="28" text-anchor="middle">Check availability</text><text class="wf-phase" x="967" y="28" text-anchor="middle">Confirm the visit</text><rect class="wf-lane-a" x="0" y="50" width="1100" height="78"/><path class="wf-divider" d="M0 50H1100 M147 50v78"/><text class="wf-actor" x="20" y="92">Patient</text><rect class="wf-lane-b" x="0" y="128" width="1100" height="78"/><path class="wf-divider" d="M0 128H1100 M147 128v78"/><text class="wf-actor" x="20" y="170">WWS</text><rect class="wf-lane-a" x="0" y="206" width="1100" height="78"/><path class="wf-divider" d="M0 206H1100 M147 206v78"/><text class="wf-actor" x="20" y="248">Legacy system</text><rect class="wf-lane-b" x="0" y="284" width="1100" height="78"/><path class="wf-divider" d="M0 284H1100 M147 284v78"/><text class="wf-actor" x="20" y="326">Front desk</text><path class="wf-line" marker-end="url(#wf-booking-tip)" d="M258 114V141"/><path class="wf-line" marker-end="url(#wf-booking-tip)" d="M352 168H375V90H399"/><path class="wf-line" marker-end="url(#wf-booking-tip)" d="M496 114V141"/><path class="wf-line" marker-end="url(#wf-booking-tip)" d="M590 168H611V246H632"/><path class="wf-line" marker-end="url(#wf-booking-tip)" d="M823 246H849V168H870"/><path class="wf-line" marker-end="url(#wf-booking-tip)" d="M967 144V117"/><path class="wf-line wf-alt" marker-end="url(#wf-booking-tip)" d="M706 222V209H258V195"/><path class="wf-line wf-alt" marker-end="url(#wf-booking-tip)" d="M496 300V246H632"/><text class="wf-path-label" text-anchor="middle" x="384" y="204">If taken, refresh slots</text><g class="wf-node wf-regular"><rect x="164" y="66" width="188" height="48" rx="9"/><text text-anchor="middle" x="258" y="87">Choose a centre<tspan x="258" dy="18">and doctor</tspan></text></g><g class="wf-node wf-regular"><rect x="164" y="144" width="188" height="48" rx="9"/><text text-anchor="middle" x="258" y="165">Show synchronised<tspan x="258" dy="18">appointment slots</tspan></text></g><g class="wf-node wf-regular"><rect x="402" y="66" width="188" height="48" rx="9"/><text text-anchor="middle" x="496" y="87">Select a time<tspan x="496" dy="18">and submit</tspan></text></g><g class="wf-node wf-regular"><rect x="402" y="144" width="188" height="48" rx="9"/><text text-anchor="middle" x="496" y="173">Recheck the slot</text></g><g class="wf-node wf-key"><rect x="635" y="222" width="188" height="48" rx="9"/><text text-anchor="middle" x="729" y="243">If available, book<tspan x="729" dy="18">and return reference</tspan></text></g><g class="wf-node wf-regular"><rect x="873" y="144" width="188" height="48" rx="9"/><text text-anchor="middle" x="967" y="165">Store reference,<tspan x="967" dy="18">send confirmation</tspan></text></g><g class="wf-node wf-outcome"><rect x="873" y="66" width="188" height="48" rx="9"/><text text-anchor="middle" x="967" y="95">View confirmation</text></g><g class="wf-node wf-regular"><rect x="402" y="300" width="188" height="48" rx="9"/><text text-anchor="middle" x="496" y="321">Release a cancelled<tspan x="496" dy="18">counter booking</tspan></text></g></svg><div class="wf-small"><ol class="wf-handovers"><li><span>Patient</span>Choose a centre and doctor.</li><li><span>WWS</span>Show slots from the latest five-minute sync.</li><li><span>Patient</span>Select a time and submit.</li><li><span>WWS + legacy system</span>Recheck the slot. If it has been taken, refresh the list. Otherwise the legacy system books it and returns a reference.</li><li><span>WWS + patient</span>Store the reference, then send confirmation to the patient.</li><li><span>Front desk</span>A cancellation at reception releases the slot in the existing booking system.</li></ol></div></div><p class="wf-note"><strong>Booking rules</strong> Slots sync every five minutes. Patients can change or cancel until two hours before the visit. After that, they can contact reception. Each patient may hold one active booking per doctor session.</p></article>
+<article id="wf-panel-arrival" class="wf-panel" aria-labelledby="wf-tab-arrival"><header><h3>How an arrival becomes a queue ticket</h3><p>The app offers a one-time location check. Reception can verify arrival by QR code when location is declined or the patient is outside the boundary.</p></header><div class="wf-canvas"><svg class="wf-drawing" role="img" aria-labelledby="wf-arrival-title wf-arrival-desc" viewBox="0 0 1100 284" xmlns="http://www.w3.org/2000/svg">
+<title id="wf-arrival-title">Check-in and queue handoffs</title><desc id="wf-arrival-desc">The patient requests check-in. WWS checks the appointment window and verifies proximity once. A patient who declines location or is outside the boundary can use the reception QR route with identity verification. The confirmed arrival creates a ticket. Staff actions advance the queue and update the patient’s estimate.</desc>
+<defs><marker id="wf-arrival-tip" viewBox="0 0 9 8" refX="7.3" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path fill="#47786b" d="M0 0 8 4 0 8Z"/></marker></defs><text class="wf-phase" x="258" y="28" text-anchor="middle">Arrive</text><text class="wf-phase" x="496" y="28" text-anchor="middle">Verify at reception</text><text class="wf-phase" x="729" y="28" text-anchor="middle">Join the queue</text><text class="wf-phase" x="967" y="28" text-anchor="middle">Follow progress</text><rect class="wf-lane-a" x="0" y="50" width="1100" height="78"/><path class="wf-divider" d="M0 50H1100 M147 50v78"/><text class="wf-actor" x="20" y="92">Patient</text><rect class="wf-lane-b" x="0" y="128" width="1100" height="78"/><path class="wf-divider" d="M0 128H1100 M147 128v78"/><text class="wf-actor" x="20" y="170">WWS</text><rect class="wf-lane-a" x="0" y="206" width="1100" height="78"/><path class="wf-divider" d="M0 206H1100 M147 206v78"/><text class="wf-actor" x="20" y="248">Front desk</text><path class="wf-line" marker-end="url(#wf-arrival-tip)" d="M258 114V141"/><path class="wf-line" marker-end="url(#wf-arrival-tip)" d="M352 168H632"/><text class="wf-path-label" text-anchor="middle" x="493" y="159">Within the centre boundary</text><path class="wf-line wf-alt" marker-end="url(#wf-arrival-tip)" d="M258 192V246H399"/><path class="wf-line wf-alt" marker-end="url(#wf-arrival-tip)" d="M590 246H611V181H632"/><path class="wf-line" marker-end="url(#wf-arrival-tip)" d="M823 168H870"/><path class="wf-line" marker-end="url(#wf-arrival-tip)" d="M967 144V117"/><path class="wf-line" marker-end="url(#wf-arrival-tip)" d="M823 246H967V195"/><text class="wf-path-label" text-anchor="middle" x="344" y="237">QR route</text><g class="wf-node wf-regular"><rect x="164" y="66" width="188" height="48" rx="9"/><text text-anchor="middle" x="258" y="87">Tap check-in<tspan x="258" dy="18">near the clinic</tspan></text></g><g class="wf-node wf-regular"><rect x="164" y="144" width="188" height="48" rx="9"/><text text-anchor="middle" x="258" y="165">Check time window<tspan x="258" dy="18">and location</tspan></text></g><g class="wf-node wf-regular"><rect x="402" y="222" width="188" height="48" rx="9"/><text text-anchor="middle" x="496" y="243">Verify identity<tspan x="496" dy="18">at reception</tspan></text></g><g class="wf-node wf-key"><rect x="635" y="144" width="188" height="48" rx="9"/><text text-anchor="middle" x="729" y="165">Record arrival<tspan x="729" dy="18">and issue ticket</tspan></text></g><g class="wf-node wf-regular"><rect x="635" y="222" width="188" height="48" rx="9"/><text text-anchor="middle" x="729" y="243">Start consultation<tspan x="729" dy="18">or mark no-show</tspan></text></g><g class="wf-node wf-regular"><rect x="873" y="144" width="188" height="48" rx="9"/><text text-anchor="middle" x="967" y="165">Calculate queue<tspan x="967" dy="18">and waiting estimate</tspan></text></g><g class="wf-node wf-outcome"><rect x="873" y="66" width="188" height="48" rx="9"/><text text-anchor="middle" x="967" y="87">See place in queue<tspan x="967" dy="18">and estimated wait</tspan></text></g></svg><div class="wf-small"><ol class="wf-handovers"><li><span>Patient</span>Request check-in near the clinic.</li><li><span>WWS</span>Check the time window. With permission, read the location once and compare it with the clinic boundary.</li><li><span>Reception route</span>If location is declined or outside the boundary, use the reception QR code and verify identity.</li><li><span>WWS</span>Record confirmed arrival, issue the queue ticket and estimate the wait.</li><li><span>Front desk + patient</span>As staff advance the queue, the patient sees the updated position and waiting estimate.</li></ol></div></div><p class="wf-note"><strong>At the clinic</strong> The planned window opens 60 minutes before the slot and closes 15 minutes after it, with settings per centre. Reception handles arrivals outside the window. WWS discards the coordinates after checking proximity.</p></article>
+<article id="wf-panel-state" class="wf-panel" aria-labelledby="wf-tab-state"><header><h3>How an appointment changes state</h3><p>A patient and the front desk can follow the same visit from booking through the consultation.</p></header><div class="wf-canvas"><svg class="wf-drawing" role="img" aria-labelledby="wf-state-title wf-state-desc" viewBox="0 0 1100 230" xmlns="http://www.w3.org/2000/svg">
+<title id="wf-state-title">Eight appointment states</title><desc id="wf-state-desc">Booked, reminder sent, checked in, waiting, in consultation and completed form the usual sequence. A patient may cancel a booked visit. Staff can mark an absent patient as a no-show.</desc>
+<defs><marker id="wf-state-tip" viewBox="0 0 9 8" refX="7.3" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path fill="#47786b" d="M0 0 8 4 0 8Z"/></marker></defs><path class="wf-line" marker-end="url(#wf-state-tip)" d="M166 65h33"/><path class="wf-line" marker-end="url(#wf-state-tip)" d="M348 65h33"/><path class="wf-line" marker-end="url(#wf-state-tip)" d="M530 65h33"/><path class="wf-line" marker-end="url(#wf-state-tip)" d="M712 65h33"/><path class="wf-line" marker-end="url(#wf-state-tip)" d="M894 65h33"/><path class="wf-line wf-alt" marker-end="url(#wf-state-tip)" d="M95 89v78"/><path class="wf-line wf-alt" marker-end="url(#wf-state-tip)" d="M459 89v78"/><text class="wf-path-label" text-anchor="middle" x="170" y="139">Patient cancels</text><text class="wf-path-label" text-anchor="middle" x="540" y="139">Patient absent</text><g class="wf-node wf-regular"><rect x="24" y="41" width="142" height="48" rx="9"/><text text-anchor="middle" x="95" y="70">Booked</text></g><g class="wf-node wf-regular"><rect x="206" y="41" width="142" height="48" rx="9"/><text text-anchor="middle" x="277" y="70">Reminder sent</text></g><g class="wf-node wf-regular"><rect x="388" y="41" width="142" height="48" rx="9"/><text text-anchor="middle" x="459" y="70">Checked in</text></g><g class="wf-node wf-regular"><rect x="570" y="41" width="142" height="48" rx="9"/><text text-anchor="middle" x="641" y="70">Waiting</text></g><g class="wf-node wf-regular"><rect x="752" y="41" width="142" height="48" rx="9"/><text text-anchor="middle" x="823" y="70">In consultation</text></g><g class="wf-node wf-key"><rect x="934" y="41" width="142" height="48" rx="9"/><text text-anchor="middle" x="1005" y="70">Completed</text></g><g class="wf-node wf-alternative"><rect x="24" y="169" width="142" height="48" rx="9"/><text text-anchor="middle" x="95" y="198">Cancelled</text></g><g class="wf-node wf-alternative"><rect x="388" y="169" width="142" height="48" rx="9"/><text text-anchor="middle" x="459" y="198">No-show</text></g></svg><div class="wf-small"><ol class="wf-state-list"><li><strong>Booked</strong><span>Patient cancels · Cancelled</span></li><li><strong>Reminder sent</strong></li><li><strong>Checked in</strong><span>Patient absent · No-show</span></li><li><strong>Waiting</strong></li><li><strong>In consultation</strong></li><li><strong>Completed</strong></li></ol></div></div><p class="wf-note"><strong>Other outcomes</strong> A cancellation releases a booked slot. When a patient is absent, reception can mark the appointment as a no-show.</p></article>
+<article id="wf-panel-roles" class="wf-panel" aria-labelledby="wf-tab-roles"><header><h3>Who uses WWS</h3><p>Five roles take part in a clinic visit. The existing booking system exchanges data across the WWS boundary.</p></header><div class="wf-canvas"><div class="wf-boundary"><div class="wf-role-labels"><span>Role</span><strong>Inside WWS</strong></div><dl class="wf-map"><div><dt>Patient</dt><dd>Book, change or cancel a visit. Check in, view the queue and receive reminders.</dd></div><div><dt>Front-desk nurse</dt><dd>Verify arrivals, call the next patient, adjust the queue and record missed visits.</dd></div><div><dt>Doctor</dt><dd>View the personal rota and request a schedule change.</dd></div><div><dt>Centre manager</dt><dd>Manage cross-centre rotas and compare service figures.</dd></div><div><dt>IT support officer</dt><dd>Monitor synchronisation and reconcile appointment records when an exchange fails.</dd></div></dl><div class="wf-external"><span>Outside WWS</span><div><strong>Existing booking system</strong><p>Exchanges rota availability, bookings and booking references with WWS.</p></div></div></div></div></article>
+</div></section>
     <section class="section requirements" id="requirements" aria-labelledby="requirements-title">
       <div class="shell split">
         <div>
@@ -211,6 +733,10 @@
           <p class="intro">The project plan and feasibility assessment set requirements for continuity of service, patient choice, privacy and the accuracy of waiting estimates.</p>
         </div>
         <div class="accordions">
+          <details>
+            <summary>Which screens are required?</summary>
+            <div><p>The mobile specification marks sign-in, home, booking, appointment details, check-in and queue status as required (REQ-APP-001 to REQ-APP-006). It recommends a notification centre to bring reminders and queue updates together.</p><p>For staff, the daily appointment list for one centre (REQ-NUR-001) and the cross-centre operational overview (REQ-MGT-001) are both required.</p></div>
+          </details>
           <details open>
             <summary>Keep reception bookings available</summary>
             <div><p>WWS must exchange appointment data with the existing desktop system. The team will validate the connection with the supplier before development. If a fault interrupts synchronisation, app bookings pause while reception takes bookings and staff reconcile the records.</p></div>
@@ -242,5 +768,204 @@
     </section>
   </main>
   <footer><div class="shell foot"><span>Wait Well System · ABC Health Centre</span><a class="up" href="#top">Back to top</a></div></footer>
+<script>
+(() => {
+  const tour = document.getElementById('patient-app');
+  if (!tour) return;
+  const views = [...tour.querySelectorAll('[data-pt-view]')];
+  const controls = [...tour.querySelectorAll('[data-pt-screen]')];
+  const select = tour.querySelector('select');
+  const age = tour.querySelector('[data-pt-age]');
+  const contact = tour.querySelector('[data-pt-contact]');
+  const contactNote = tour.querySelector('#pt-contact-note');
+  const changeNote = tour.querySelector('[data-pt-change-note]');
+
+  const locationToggle = tour.querySelector('[data-pt-location-toggle]');
+  let checkedIn = false;
+  let outOfRange = false;
+
+  function showLocation(outside) {
+    outOfRange = outside;
+    tour.querySelector('[data-pt-location-title]').textContent = outside ? 'Outside the clinic area' : 'Near the clinic';
+    tour.querySelector('[data-pt-location-text]').textContent = outside
+      ? 'Recheck on arrival, or ask reception to verify you using the clinic QR code.'
+      : 'A one-time location check confirms your arrival.';
+    tour.querySelector('[data-pt-arrival]').textContent = outside
+      ? 'Preview reception QR check-in'
+      : 'Check in & view ticket';
+    locationToggle.textContent = outside ? 'Retry with a near-clinic location' : 'Preview an out-of-range check';
+  }
+
+  function show(screen, { focusScreen = false, called = false, keepArrival = false } = {}) {
+    const selected = views.find(view => view.dataset.ptView === screen);
+    if (!selected) return;
+    checkedIn = screen === 'queue' || (keepArrival && checkedIn);
+    if (screen === 'checkin') showLocation(false);
+    if (screen === 'appointment') {
+      tour.querySelector('[data-pt-queue-line]').hidden = !checkedIn;
+      tour.querySelector('[data-pt-appointment-status]').textContent = checkedIn ? 'Checked in' : 'Scheduled visit';
+      const next = tour.querySelector('[data-pt-appointment-next]');
+      next.dataset.ptGo = checkedIn ? 'queue' : 'checkin';
+      next.textContent = checkedIn ? 'View queue ticket' : 'Open check-in';
+    }
+    if (screen === 'change') {
+      tour.querySelector('[data-pt-change-options]').hidden = checkedIn;
+      tour.querySelector('[data-pt-change-closed]').hidden = !checkedIn;
+    }
+    views.forEach(view => { view.hidden = view !== selected; });
+    controls.forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.ptScreen === screen));
+    });
+    select.value = screen;
+    contactNote.hidden = true;
+    contact.setAttribute('aria-expanded', 'false');
+    changeNote.hidden = true;
+    if (screen === 'queue') {
+      tour.querySelector('[data-pt-status]').textContent = called ? 'Your turn' : 'In queue';
+      const estimate = tour.querySelector('[data-pt-wait]');
+      estimate.replaceChildren(called ? 'Now' : '35 ');
+      if (!called) {
+        const unit = document.createElement('i');
+        unit.textContent = 'min';
+        estimate.append(unit);
+      }
+      tour.querySelector('[data-pt-ahead]').textContent = called ? '0' : '3';
+      age.textContent = called ? 'Updated just now' : 'Updated 2 min ago';
+    }
+    if (focusScreen) {
+      const heading = selected.querySelector('h3');
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }
+
+  select.addEventListener('change', () => show(select.value));
+  tour.addEventListener('click', event => {
+    const control = event.target.closest('button');
+    if (!control) return;
+    if (control.dataset.ptScreen) {
+      show(control.dataset.ptScreen);
+    } else if (control.dataset.ptGo) {
+      show(control.dataset.ptGo, { focusScreen: true, keepArrival: ['appointment', 'change'].includes(control.dataset.ptGo), called: control.hasAttribute('data-pt-call') });
+    } else if (control === locationToggle) {
+      showLocation(!outOfRange);
+    } else if (control.dataset.ptType) {
+      tour.querySelector('[data-pt-visit-type]').textContent = control.dataset.ptType;
+      tour.querySelectorAll('[data-pt-type]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button === control));
+      });
+    } else if (control.hasAttribute('data-pt-refresh')) {
+      age.textContent = 'Updated just now';
+    } else if (control === contact) {
+      contactNote.hidden = !contactNote.hidden;
+      contact.setAttribute('aria-expanded', String(!contactNote.hidden));
+    } else if (control.hasAttribute('data-pt-read')) {
+      tour.querySelector('.pt-new')?.classList.remove('pt-new');
+      control.textContent = 'All messages read';
+      control.disabled = true;
+    } else if (control.dataset.ptChange) {
+      changeNote.hidden = false;
+      changeNote.textContent = control.dataset.ptChange === 'reschedule'
+        ? 'The new time is confirmed once reception’s booking system accepts the slot.'
+        : 'An accepted cancellation releases the slot for another patient.';
+    }
+  });
+  show('queue');
+  tour.classList.add('pt-ready');
+})();
+
+(() => {
+  const section = document.getElementById('staff-views');
+  if (!section) return;
+  const picker = section.querySelector('.st-picker');
+  const choices = [...picker.querySelectorAll('[data-st-target]')];
+  const showWorkspace = (selected) => {
+    for (const choice of choices) {
+      const active = choice === selected;
+      choice.setAttribute('aria-pressed', String(active));
+      document.getElementById(choice.dataset.stTarget).hidden = !active;
+    }
+  };
+  for (const choice of choices) {
+    choice.addEventListener('click', () => showWorkspace(choice));
+  }
+  showWorkspace(choices[0]);
+  picker.hidden = false;
+
+  const filter = section.querySelector('#st-filter');
+  const summary = section.querySelector('#st-count');
+  const rows = [...section.querySelectorAll('[data-st-status]')];
+  const updateList = () => {
+    let count = 0;
+    for (const row of rows) {
+      row.hidden = filter.value !== 'all' && row.dataset.stStatus !== filter.value;
+      if (!row.hidden) count++;
+    }
+    summary.textContent = count + (count === 1 ? ' appointment shown' : ' appointments shown');
+  };
+  filter.closest('label').hidden = false;
+  filter.addEventListener('change', updateList);
+  updateList();
+})();
+
+(() => {
+  const section = document.getElementById('workflows');
+  if (!section) return;
+  const list = section.querySelector('.wf-tabs');
+  const tabs = Array.from(list.querySelectorAll('a'));
+  const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+  list.setAttribute('role', 'tablist');
+  tabs.forEach((tab, i) => {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panels[i].id);
+    panels[i].setAttribute('role', 'tabpanel');
+    panels[i].tabIndex = 0;
+  });
+  function show(index) {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+    });
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', event => {
+      event.preventDefault();
+      show(i);
+    });
+    tab.addEventListener('keydown', event => {
+      const targets = {
+        ArrowRight: (i + 1) % tabs.length,
+        ArrowLeft: (i + tabs.length - 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+        ' ': i
+      };
+      if (!(event.key in targets)) return;
+      event.preventDefault();
+      const next = targets[event.key];
+      show(next);
+      tabs[next].focus();
+    });
+  });
+  function selectLinkedPanel() {
+    const index = tabs.findIndex(tab => tab.hash === location.hash);
+    if (index >= 0) show(index);
+    return index >= 0;
+  }
+  if (!selectLinkedPanel()) show(0);
+  window.addEventListener('hashchange', selectLinkedPanel);
+})();
+
+(() => {
+  function openRoleMap() {
+    if (location.hash === '#roles') {
+      location.replace('#wf-panel-roles');
+    }
+  }
+  openRoleMap();
+  window.addEventListener('hashchange', openRoleMap);
+})();
+</script>
 </body>
 </html>
